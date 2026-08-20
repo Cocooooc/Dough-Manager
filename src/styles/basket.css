@@ -1,0 +1,160 @@
+/* ---------------- RESIZE HANDLE ---------------- */
+/* Sits between the calendar and the Basket. No visible line at rest -- the
+   fade of the grid above it and the whitespace below are what read as a
+   boundary. Discoverability comes from cursor feedback and a faint pill
+   that only appears on hover/drag, plus a hit target larger than the 1px
+   visual box. */
+
+.resize-handle {
+  flex: 0 0 auto;
+  height: 1px;
+  position: relative;
+  background: transparent;
+  cursor: ns-resize;
+  z-index: 30;
+  touch-action: none;
+}
+.resize-handle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  bottom: -7px;
+}
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 3px;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  background: rgba(61, 54, 44, 0.16);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.resize-handle:hover::after,
+.resize-handle.is-dragging::after {
+  opacity: 1;
+}
+body.is-resizing-basket {
+  cursor: ns-resize;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------------- BASKET ---------------- */
+
+.basket {
+  flex: 0 0 auto;
+  background: var(--bg-calendar);
+  padding: 14px 26px 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.basket-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.basket-field {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 0;
+}
+
+.basket-item {
+  position: absolute;
+  background: var(--accent-dough);
+  border: 1px solid var(--accent-dough-border);
+  color: var(--accent-dough-text);
+  border-radius: var(--radius-md);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lift);
+  white-space: nowrap;
+}
+
+.basket-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.dough-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dough-object {
+  width: 56px;
+  height: 56px;
+  border-radius: 62% 38% 55% 45% / 48% 55% 45% 52%;
+  background: linear-gradient(150deg, #f6e1bb, #e8c08c);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(107, 74, 38, 0.7);
+  font-size: 20px;
+  font-weight: 300;
+  flex-shrink: 0;
+  cursor: grab;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.dough-object:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift), 0 0 0 4px rgba(240, 214, 172, 0.35);
+}
+.dough-object:active,
+.dough-object.is-dragging {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+
+.dough-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dough-caption .dough-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.dough-caption .dough-sub {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.trash-zone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-faint);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+}
+.trash-zone svg {
+  opacity: 0.55;
+}
+.trash-zone .trash-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.7;
+}

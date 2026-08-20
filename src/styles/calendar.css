@@ -1,0 +1,219 @@
+/* ---------------- CALENDAR REGION ---------------- */
+
+.calendar-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  background: var(--bg-calendar);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single scroll container for BOTH axes: horizontal = dates, vertical =
+   time. The header row and time axis use position:sticky (top and left
+   respectively) against this container, which is what lets the date strip
+   and time axis stay pinned on their own axis while scrolling on the other
+   -- the classic "frozen row + frozen column" spreadsheet technique. */
+.calendar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+.calendar-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.calendar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(61, 54, 44, 0.12);
+  border-radius: 8px;
+}
+.calendar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.calendar-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* -- date strip (header row) -- */
+
+.header-row {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  background: var(--bg-calendar);
+  border-bottom: 1px solid rgba(61, 54, 44, 0.05);
+}
+
+.axis-spacer {
+  position: sticky;
+  left: 0;
+  z-index: 25;
+  width: 58px;
+  flex: 0 0 auto;
+  background: var(--bg-calendar);
+}
+
+.day-header {
+  width: var(--day-col-width);
+  flex: 0 0 var(--day-col-width);
+  text-align: center;
+  padding: 10px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.day-header .weekday {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.day-header .date-num {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+}
+
+.day-header.is-today .weekday {
+  color: var(--now-line);
+}
+.day-header.is-today .date-num {
+  background: var(--today-tint);
+  color: var(--now-line);
+  font-weight: 600;
+}
+
+/* -- timeline (time axis + day columns) -- */
+
+.timeline {
+  position: relative;
+  display: flex;
+  /* breathing room so the earliest hour never sits flush under the sticky
+     date strip; kept in sync with TOP_PADDING in CalendarView.jsx */
+  padding-top: 22px;
+}
+
+.time-axis {
+  position: sticky;
+  left: 0;
+  z-index: 12;
+  width: 58px;
+  flex: 0 0 auto;
+  background: var(--bg-calendar);
+}
+
+.hour-label {
+  position: absolute;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.days-area {
+  position: relative;
+  display: flex;
+}
+
+.grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hour-lines,
+.day-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line-hour);
+}
+.half-hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--line-hour-half);
+}
+.day-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--line-day);
+}
+
+.day-col {
+  position: relative;
+  z-index: 1;
+  width: var(--day-col-width);
+  flex: 0 0 var(--day-col-width);
+}
+
+.day-col.is-past-day {
+  background: rgba(61, 54, 44, 0.012);
+}
+
+.day-col.is-drag-over {
+  background: rgba(240, 214, 172, 0.14);
+}
+
+.past-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: rgba(61, 54, 44, 0.015);
+  pointer-events: none;
+}
+
+/* The current-time line lives in .days-area (spans the scrollable date
+   content); the dot lives in the separately-pinned .time-axis so it stays
+   visible at the axis/day boundary regardless of horizontal scroll. Both
+   are positioned at the same `top`, computed once from timeToY(). */
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px solid var(--now-line);
+  z-index: 15;
+  pointer-events: none;
+}
+.now-dot {
+  position: absolute;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--now-line);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.15);
+  pointer-events: none;
+  z-index: 15;
+}
